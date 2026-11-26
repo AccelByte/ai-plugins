@@ -1,6 +1,6 @@
 {
   "lockfileVersion": 1,
-  "version": "0.11.0",
+  "version": "0.12.0",
   "agents": {},
   "skills": {
     "accelbyte": {
@@ -21,6 +21,6 @@
   "generated": {
     ".gitignore": "139364e09a0807fb41d15b8eecbd7b898ec5ac31ed1b520845a2eb4a35ecd321",
     "INSTALL.md": "16c830fe521f1e33c935fbc533a2eeb61e25ef7336a1007bb0dffc38553cde6f",
-    "README.md": "088f9f445b7973a5acd7234cf2540ad1b2b706d7bb0e882179d05f9957311eef"
+    "README.md": "c5d453daf67a19fde06658a902c2b3f4a01caf8d085084eaea4869a45765415b"
   }
 }
