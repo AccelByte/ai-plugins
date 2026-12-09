@@ -40,8 +40,11 @@ Start with the game shape:
 7. **Custom backend logic AGS doesn't provide natively?**
    - Yes → Extend. Hand off to `/ags-extend ask` to confirm pattern, then `/ags-extend init` to scaffold.
 
-8. **Build distribution / crash reporting / playtest tooling?**
+8. **Build distribution / playtest tooling?**
    - Yes → ADT. Hand off to `/adt`. Standalone product; not part of AGS.
+
+9. **Crash reporting for the game client?**
+   - Yes → AGS Crash Reporter, part of AGS. See `capabilities/crash-reporting/router.md`.
 
 ## Required vs. optional
 

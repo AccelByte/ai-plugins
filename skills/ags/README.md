@@ -120,6 +120,10 @@ ags/
       upload.md
       session.md
       debug.md
+    crash-reporting/
+      router.md
+      setup.md
+      investigate.md
   maps/
     capability-map.md
     dependency-map.md
@@ -191,7 +195,7 @@ ags/
       extend.md                  — Pointer to /ags-extend; when to use Extend
       ams.md                     — Pointer to /ags ams; when to use AMS
       matchmaking.md             — Pointer to /ags matchmaking; when to dive deep on matchmaking
-      adt.md                     — Pointer to /adt; when to add ADT (build dist + crash reporting)
+      adt.md                     — Pointer to /adt; when to add ADT (build dist + crash video replay)
       access.md                  — Standalone Access packaging of AGS IAM
     init/
       modules-checklist.md       — Decision aid for module selection

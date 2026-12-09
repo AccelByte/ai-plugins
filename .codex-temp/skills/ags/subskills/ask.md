@@ -158,7 +158,8 @@ Redirect rather than answering when:
 - **Extend specifics** — Override / Event Handler / Service Extension / App UI / `ags extend` / Extend SDKs (Go/Python/C#/Java) → `/ags-extend`.
 - **Deep matchmaking** — rule design / MMR / ticket lifecycle / region routing → `/ags matchmaking`.
 - **AMS operations** — fleet / warmed pools / watchdog / regional rollout → `/ags ams`.
-- **ADT** — build distribution / crash reporting / playtest → `/adt`.
+- **ADT**: build distribution / crash video replay / playtest → `/adt`.
+- **AGS Crash Reporter**: crash reporting setup or crash investigation → `capabilities/crash-reporting/router.md`.
 - **Specific SDK signatures or API schemas** → resolve from project usage and the installed SDK source first; fall back to the version-matched official SDK source/docs, and never invent a symbol.
 - **Exact pricing / contract tiers** → "Cost depends on contract; refer to `https://accelbyte.io/pricing` and AccelByte sales."
 - **Admin Portal click-paths** → "I don't have the portal flow; the AccelByte docs have walkthroughs."

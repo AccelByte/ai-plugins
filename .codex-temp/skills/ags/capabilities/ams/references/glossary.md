@@ -1,5 +1,5 @@
 ---
-last-verified: 2026-05-08
+last-verified: 2026-11-26
 sources:
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/choosing-instance-types/
@@ -120,6 +120,22 @@ AMS terms grouped by the order a developer usually encounters them.
 **Log sampling** — fleet setting controlling what fraction of DS exits trigger artifact collection. Recommended: 100% for crashes, 1–5% for normal exits.
 
 **Grafana Cloud** — observability UI. Access via Admin Portal → AMS or Extend. Key AMS dashboards: AMS Fleet Overview, AMS Buffer Sizing, AMS DS Metrics, AMS DS Detail Metrics.
+
+---
+
+## AMS Insights
+
+**AMS Insights** — analysis of what a DS leaves behind: memory and CPU captures, and the contents of uploaded server images. Read through the AMS Insights API (`ams-insights` spec). See `insights.md`.
+
+**CaptureSDK** — game-server plugin that watches memory and frame time, and writes a capture when a trigger fires. Configured with launch flags that the AMS Insights `capture-guidance` route returns.
+
+**Capture** — the trace a DS writes when a trigger fires, collected with its artifacts when the DS exits and then analysed by AMS Insights.
+
+**Memory budget** — the capture trigger value, in MB, for the memory metric it applies to (for example `UsedPhysical`). A trigger, not a limit: the server keeps running.
+
+**Capture readiness** — whether an uploaded server image can save captures: the CaptureSDK is in the server binary, the build configuration can record captures, and the binary runs on AMS (Linux x86_64). The engine reference files (`insights-unreal.md`, `insights-unity.md`) list the checks per engine.
+
+**Engine reference** — the per-engine file an AMS Insights capability reads after it learns a capture's or image's `engine`: tag, class, container and project-setting names, and what AMS Insights supports for that engine.
 
 ---
 

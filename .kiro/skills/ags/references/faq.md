@@ -24,7 +24,7 @@ The questions developers and technical evaluators ask most. Short answers ground
 
 AccelByte Gaming Services is a managed cloud-hosted game backend platform — modular services for identity, matchmaking, parties and presence, sessions, leaderboards, achievements, store/economy, analytics, social, and more (Cloud Save, Inventory, Challenges, Season Pass, Chat, UGC, and others), plus dedicated game-server hosting (AMS) and an extensibility layer (Extend) all under the AGS umbrella. Studios integrate AGS instead of building these systems themselves. Pricing scales with Peak Concurrent Users (PCCU); deployment options span public cloud, private cloud, BYOC, and hybrid.
 
-ADT (build distribution + crash reporting + playtest tooling) is a *separate* AccelByte product — not part of AGS — and lives in its own peer skill `/adt`.
+ADT (build distribution + crash video replay + playtest tooling) is a *separate* AccelByte product, not part of AGS, and lives in its own peer skill `/adt`. AGS has its own crash reporter for game client crashes: see `capabilities/crash-reporting/router.md`.
 
 ## Which modules do I actually need?
 
@@ -95,7 +95,7 @@ Matchmaking is one of the AGS modules, but rule design / MMR tuning / ticket lif
 
 ## Where does ADT fit?
 
-ADT (AccelByte Development Toolkit) is build distribution + crash reporting + playtest tooling. Originally **BlackBox**, rebranded under AccelByte in March 2023. **A separate AccelByte product** — does not require AGS — with its own peer skill `/adt`. AGS customers can route ADT crash data into AGS analytics, but ADT works fully without AGS. Sweet spot is studios with a build-distribution headache (zip-and-share, slow delivery) or a crash-triage backlog.
+ADT (AccelByte Development Toolkit) is build distribution + crash reporting + playtest tooling. Originally **BlackBox**, rebranded under AccelByte in March 2023. **A separate AccelByte product** (does not require AGS) with its own peer skill `/adt`. AGS customers can route ADT crash data into AGS analytics, but ADT works fully without AGS. Sweet spot is studios with a build-distribution headache (zip-and-share, slow delivery) or a crash-triage backlog. For crash reporting inside AGS, use the AGS Crash Reporter (`capabilities/crash-reporting/router.md`), which is not ADT.
 
 ## Where does Access fit?
 

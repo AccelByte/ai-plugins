@@ -10,7 +10,7 @@ see-also:
 
 Pointer reference. ADT is a **standalone** AccelByte product — entirely separate from AGS — and has its own peer skill (`/adt`). This file describes what ADT is and when an AGS conversation should hand off to `/adt`.
 
-**Routing rule.** Anything ADT-specific (build distribution, crash reporting, playtest, ADT SDKs, ADT CLI, BlackBox) belongs in `/adt`. `/ags` only covers conceptual "what is ADT?" / "should I add ADT?" questions. Once the answer is "yes, let's set it up," the user should be in `/adt`.
+**Routing rule.** Anything ADT-specific (build distribution, crash video replay, playtest, the ADT Hub, ADT SDKs, ADT CLI, the `BlackBoxSDK` plugin) belongs in `/adt`. So does crash reporting in ADT, when the user names ADT, its Health portal, the ADT Hub or the `BlackBoxSDK` plugin, while the AGS Crash Reporter (`../../capabilities/crash-reporting/router.md`) stays in `/ags`. `/ags` only covers conceptual "what is ADT?" / "should I add ADT?" questions. Once the answer is "yes, let's set it up," the user should be in `/adt`.
 
 ---
 
@@ -80,7 +80,7 @@ Strong signals:
 Soft signals:
 
 - Studio mentions Perforce Helix or in-house build tooling pain.
-- Studio mentions Sentry or Backtrace for crash reporting (ADT competes with these on integration depth, not just on crash reporting).
+- Studio mentions Sentry or Backtrace for crash reporting (ADT competes with these on integration depth, not just on crash reporting). AGS also has its own crash reporter in `/ags`.
 - Studio is using AGS analytics and considers wiring ADT crash data into the same pipeline.
 
 ## When ADT isn't the right answer
@@ -105,7 +105,7 @@ ADT is independent but plays nicely with AGS:
 
 `/ags` does not own ADT. When the user has decided they want to evaluate or set up ADT, point them at the peer skill:
 
-> Run `/adt` for ADT — build distribution, crash reporting, playtest, the ADT Hub, the ADT SDKs. ADT is a separate AccelByte product with its own skill; `/ags` doesn't own its workflows.
+> Run `/adt` for ADT: build distribution, crash video replay, playtest, the ADT Hub, the ADT SDKs. ADT is a separate AccelByte product with its own skill; `/ags` doesn't own its workflows, but it does own the AGS Crash Reporter.
 
 For broader context outside this repo:
 

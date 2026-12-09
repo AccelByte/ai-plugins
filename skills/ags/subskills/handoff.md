@@ -103,7 +103,8 @@ Don't fabricate signals to justify a recommendation.
    | Custom backend logic, Override, Event Handler, custom matchmaking *behavior*, custom service | Extend |
    | Dedicated game servers, fleet, warmed pools, server hosting | AMS |
    | Matchmaking rule design, MMR tuning, ticket lifecycle, debugging match formation | Matchmaking |
-   | Build distribution, crash reporting, playtest tooling, BlackBox | ADT |
+   | Build distribution, crash video replay, playtest tooling, BlackBox | ADT |
+   | Crash reporting for a game client, `AccelByteCrashReporter` | None: AGS Crash Reporter, `capabilities/crash-reporting/router.md` |
    | Standalone identity / login, only need IAM, not ready for full AGS | Access |
 
 3. **Read the relevant `references/ecosystem/<name>.md`.** It contains the upsell-signal table and the "when not to add" guidance.

@@ -1,6 +1,6 @@
 # accelbyte-ai-plugins
 
-![version](https://img.shields.io/badge/version-0.12.1-blue)
+![version](https://img.shields.io/badge/version-0.14.0-blue)
 
 Public AI coding agents, skills, and MCP servers for AccelByte.
 
@@ -79,6 +79,7 @@ The full AGS platform: player authentication (IAM), real-time lobby and presence
 - **Debug issues** - trace auth failures, lobby disconnects, matchmaking timeouts, store problems, and namespace/config mistakes.
 - **Review safely** - inspect an existing namespace or diagnose a symptom before changing anything.
 - **Plan multiplayer depth** - design or troubleshoot matchmaking rules, ticket flow, region routing, sessions, and dedicated-server use.
+- **Report and fix game crashes** - set up the AGS Crash Reporter in Unreal or Unity, then investigate crashes with the AGS CLI or the AGS API MCP.
 - **Decide boundaries** - know when to stay in AGS, use AMS, add Extend, consider ADT, or involve AccelByte support.
 
 ### ags-extend

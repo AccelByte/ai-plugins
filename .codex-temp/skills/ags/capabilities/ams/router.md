@@ -1,7 +1,11 @@
 ---
-last-verified: 2026-05-26
+last-verified: 2026-11-26
 see-also:
 - '[init.md](init.md)'
+- '[insights-memory.md](insights-memory.md)'
+- '[insights-build-size.md](insights-build-size.md)'
+- '[insights-capture-setup.md](insights-capture-setup.md)'
+- '[insights-verify-fix.md](insights-verify-fix.md)'
 ---
 
 # AGS AMS Capability Router
@@ -17,10 +21,11 @@ This router owns AccelByte Multiplayer Servers work inside the canonical `/ags` 
 5. If the user asks about instance types, warmed pool, min servers, buffer, regions, claim keys, or scaling, route to `fleet.md`.
 6. If the user asks how sessions or matchmaking claim AMS servers, route to `session.md`.
 7. If the user asks to test locally, run AMS Simulator, inspect ready, or verify claimability, route to `debug.md`.
-8. If the user asks for metrics, logs, crash artifacts, or production observation, route to `observe.md`.
-9. If the user asks for rollout, canary, blue/green, fallback, or DS version migration, route to `rollout.md`.
-10. If the symptom is unclear, route to `doctor.md`.
-11. If the user asks conceptual questions, route to `ask.md`.
+8. If the user asks about AMS Insights — why a dedicated server went over its memory budget, spiked or hitched in a capture, why a server image is large, which memory budget and CaptureSDK flags to set, or whether a fix worked (how to prove it, a before and after comparison, no capture after the fix) — read `references/insights.md`, then route to `insights-memory.md`, `insights-build-size.md`, `insights-capture-setup.md` or `insights-verify-fix.md`.
+9. If the user asks for metrics, logs, crash artifacts, or production observation, route to `observe.md`.
+10. If the user asks for rollout, canary, blue/green, fallback, or DS version migration, route to `rollout.md`.
+11. If the symptom is unclear, route to `doctor.md`.
+12. If the user asks conceptual questions, route to `ask.md`.
 
 ## Cross-Service Gates
 

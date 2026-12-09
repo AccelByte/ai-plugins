@@ -1,6 +1,6 @@
 ---
 name: ags
-description: "AccelByte Gaming Services (AGS) — managed game backend. Covers player auth (IAM), lobby, sessions, matchmaking, leaderboards, achievements, rewards, store, wallet, entitlements, analytics, social, and more. Default landing skill for any AccelByte question not pinned to ags-extend. Use whenever the user mentions AccelByte, AGS, IAM, OAuth clients, PCCU, namespaces, or any AGS module — even without saying 'AGS' explicitly."
+description: "AccelByte Gaming Services (AGS) — managed game backend. Covers player auth (IAM), lobby, sessions, matchmaking, dedicated servers (AMS fleets, server images, and AMS Insights captures and memory budgets), leaderboards, achievements, rewards, store, wallet, entitlements, analytics, social, crash reporting, and more. Default landing skill for any AccelByte question not pinned to ags-extend. Use whenever the user mentions AccelByte, AGS, IAM, OAuth clients, PCCU, namespaces, or any AGS module — even without saying 'AGS' explicitly."
 allowed-tools: Bash Read Write Edit Glob
 ---
 
@@ -50,13 +50,14 @@ Skip only the parts that cannot apply: when no workspace is available, record th
 
 - Matchmaking-specific work → `capabilities/matchmaking/router.md`.
 - AMS-specific work → `capabilities/ams/router.md`.
+- AGS Crash Reporter work (game client crashes) → `capabilities/crash-reporting/router.md`.
 
 Two boundaries still leave this router:
 
 - **Extend** (Override / Event Handler / Service Extension / App UI / custom gRPC handler deployment) → `/ags-extend`.
-- **ADT** (build distribution, crash reporting, playtest tooling) → `/adt`. **A separate AccelByte product**, not under AGS. Originally BlackBox.
+- **ADT** (build distribution, crash video replay, playtest tooling) → `/adt`. **A separate AccelByte product**, not under AGS. Originally BlackBox. The AGS Crash Reporter is part of AGS and stays here.
 
-One peer skill also leaves this router, and it is not a product boundary: reviewing an AccelByte integration that already exists — scanning a repo for incomplete integrations, deprecated APIs, unsafe token handling or missing error paths, checking what an engine SDK upgrade would break, checking whether one named AMS fleet or Extend app is sized right, checking one named AMS fleet or Extend app end to end, or working out why one dedicated server or one Extend deployment stopped → `/teammate`. Handing over a document to keep — a technical design, a milestone plan, meeting notes, a postmortem — goes there too, and is the one thing it does that is not a review. `/ags` owns building and explaining AGS; `/teammate` owns reviewing what is already built and hands back a report.
+One peer skill also leaves this router, and it is not a product boundary: reviewing an AccelByte integration that already exists — scanning a repo for incomplete integrations, deprecated APIs, unsafe token handling or missing error paths, checking what an engine SDK upgrade would break, checking whether one named AMS fleet or Extend app is sized right, checking one named AMS fleet or Extend app end to end, or working out why one dedicated server or one Extend deployment stopped → `/teammate`. Handing over a document to keep — a technical design, a milestone plan, meeting notes, a postmortem — goes there too, and is the one thing it does that is not a review. `/ags` owns building and explaining AGS; `/teammate` owns reviewing what is already built and hands back a report. AMS Insights questions — a server over its memory budget, a spike or hitch in a capture, what takes the space in a server image — stay here and go to `capabilities/ams/router.md`.
 
 ## Required Maps
 
@@ -168,7 +169,9 @@ A 5xx identifies a failure class, not a root cause. Gather the evidence checklis
 Apply these checks in order. Stop at the first match.
 
 1. **Is the message about Extend implementation or deployment specifically?** (Override, Event Handler, Service Extension, gRPC interceptor, App UI, `ags extend`, deploying a custom backend service, the Extend Apps Directory, custom match functions, custom Matchmaking gRPC handlers, **the Extend SDKs — Go, Python, C#, or Java**.) → Point at `/ags-extend`. Do not route here. "Should I add Extend?" decisions route to `subskills/handoff.md` below.
-2. **Is the message about ADT operations specifically?** (Build distribution, Smart Builds, crash reporting, crash video replay, playtest scheduling, ADT Hub, ADT CLI, ADT SDKs, BlackBox.) → Point at `/adt`. ADT is a separate AccelByte product with its own skill. "Should I add ADT?" decisions route to `subskills/handoff.md` below.
+2. **Is the message about the AGS Crash Reporter, or about ADT operations specifically?** The ADT check (second bullet) wins over the first bullet and over the crash cues in the table below. A message that names the AGS Crash Reporter or `AccelByteCrashReporter`, or pastes one of its own log messages, stays with the first bullet, and the "ADT" or `BlackBoxSDK` inside its own names and log messages (**Enable ADT**, `adt-core-service`, the `ADMIN:NAMESPACE:{namespace}:ADT` permission, the `LogAccelByteCrashReporter` category, and the messages `capabilities/crash-reporting/setup.md` quotes, including those that name ADT or `BlackBoxSDK`) does not count as naming ADT.
+   - AGS Crash Reporter (crash reporting for a game client, the `AccelByteCrashReporter` plugin, "set up crash reporting in my Unreal (or Unity) game", "why did my game crash", "investigate or fix a crash with the AGS CLI or the AGS API MCP") → Read the AGS Crash Reporter router, `capabilities/crash-reporting/router.md`. A crashed dedicated server or Extend app is not this: continue with the checks below.
+   - ADT operations (Build distribution, Smart Builds, crash video replay, playtest scheduling, ADT Hub, ADT CLI, ADT SDKs, BlackBox, the `BlackBoxSDK` plugin; also crash reporting in ADT, when the user names ADT, its Health portal, the ADT Hub or the `BlackBoxSDK` plugin, as in "set up ADT crash reporting") → Point at `/adt`. ADT is a separate AccelByte product with its own skill. "Should I add ADT?" decisions route to `subskills/handoff.md` below.
 3. **Is the message off-topic?** (Generic backend / cloud advice with no AccelByte tie, unrelated programming help, non-AccelByte products like Pragma / PlayFab when asked about *their* internals.) → Use the off-topic response below. Do not route.
 4. **Is the message empty or only `/ags`?** → Ask the disambiguation question (below). Do not route yet.
 5. **Is the message explicitly scoped to nested Matchmaking capability work?** (Capability-router prefix `/ags matchmaking ...` or `matchmaking ...`; backend-only ruleset design, pool creation, pool tuning, MMR formulae, ticket lifecycle, region routing, backfill, X-Ray, debugging why matches are not forming, scoring algorithms.) → Read `capabilities/matchmaking/router.md`. If the user asks to implement player-facing matchmaking in a game without a capability-router prefix or backend-only scope, continue to the game-integration check.
@@ -204,7 +207,9 @@ First match wins. Cues are case-insensitive substring matches unless noted.
 
 | Cue | Route |
 |---|---|
+| "AMS Insights", "memory budget", "over its budget", "over budget", "memory spike", "memspike", "hitch", "insights capture", "CaptureSDK", "capture flags", "server image size", "image so large", "what takes the space in the image", "fix work", "verify the fix", "prove the fix", "compare before and after", "no capture after the fix", "no capture since" | `capabilities/ams/router.md` (AMS Insights). Checked before the `/teammate` row: a server that died over its memory budget, or spiked or hitched in a capture, is AMS Insights work |
 | "check my integration", "health check", "review my AccelByte integration", "scan my repo", "any deprecated APIs", "am I using deprecated", "what breaks if we upgrade", "upgrade check", "is this fleet sized right", "is this app over-provisioned", "check my prod-eu fleet", "are our fleets ready for launch", "are servers on this fleet crashing", "is my Extend app healthy", "check my Extend app before we go live", "why is my Extend app not running", "why did my server die", "why did this deployment fail", "what killed ds-", "remember this design", "ingest our plan", "add these notes to memory" | `/teammate` — leaves this skill, see the redirect below |
+| `crash-reporting`, "crash reporter", "AccelByteCrashReporter", "crash reporting", "crash group", "game crash", "what crashed", "game keeps crashing", "investigate a crash", "fix a crash" | `capabilities/crash-reporting/router.md` (AGS Crash Reporter, game client crashes; ADT crash reporting goes to `/adt`, see step 2) |
 | `handoff`, "should I add Extend", "should I add ADT", "should I add AMS", "should I use Access", "should I move to private cloud", "do I need AMS", "is AGS even right", "is AGS right for this" | `subskills/handoff.md` |
 | `manage-permissions`, "add permission", "grant permission", "remove permission", "revoke permission", "delete permission", "edit permission", "update permission", "change permission", "configure permission", "set permission", "assign permission", "grant scope", "add scope", "edit client permissions", "update client permissions", "manage permissions" | `subskills/manage-permissions.md` with `references/security/iam-authorization-preflight.md` |
 | "what permission", "which permission", "client permission", "OAuth permission", "IAM permission", "permission group", `groupId`, "resource/action", "scope", `401`, `403`, `insufficient_permission`, "forbidden" | `subskills/ask.md` with `references/security/iam-authorization-preflight.md` |
@@ -272,9 +277,9 @@ Use when the message is clearly about Extend:
 
 ### ADT redirect
 
-Use when the message is about ADT (build distribution, crash reporting, playtest tooling, BlackBox):
+Use when the message is about ADT itself (build distribution, crash video replay, playtest tooling, BlackBox), or about crash reporting in ADT: the user names ADT, its Health portal, the ADT Hub or the `BlackBoxSDK` plugin. AGS Crash Reporter questions do not use this redirect; they go to `capabilities/crash-reporting/router.md`.
 
-> That's an ADT question — build distribution, crash reporting, crash video replay, or playtest tooling. ADT is a separate AccelByte product with its own skill. Run `/adt` to invoke it. (`/ags` routes "should I add ADT?" decisions through `subskills/handoff.md`, but ADT's actual workflows live in `/adt`.)
+> That's an ADT question: build distribution, crash video replay, playtest tooling, or crash reporting in ADT. ADT is a separate AccelByte product with its own skill. Run `/adt` to invoke it. (`/ags` routes "should I add ADT?" decisions through `subskills/handoff.md`, but ADT's actual workflows live in `/adt`.)
 
 ### Teammate redirect
 

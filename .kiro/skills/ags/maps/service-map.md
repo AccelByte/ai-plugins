@@ -19,4 +19,5 @@ This map connects product language, AGS CLI groups, and backend service names. I
 | Analytics | analytics APIs and event sinks | Analytics | `/ags` |
 | AccelByte Multiplayer Servers | AMS CLI and `amssim` | fleet-commander, AMS | `/ags` via `../capabilities/ams/router.md` |
 | Extend | `extend` | Extend | `/ags-extend` |
+| AGS Crash Reporter | `crash-reporting` | `adt-core-service` | `/ags` via `../capabilities/crash-reporting/router.md` |
 | ADT | ADT tooling | ADT | `/adt` |

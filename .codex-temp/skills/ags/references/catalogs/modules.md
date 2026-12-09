@@ -42,6 +42,7 @@ One-line description per module, plus a pointer to the full reference. Use as a 
 | **Group (Guilds & Clans)** | Clans and guilds: group configuration, OPEN / PUBLIC / PRIVATE groups, invitations, join requests, member roles. Native — not Extend | `references/modules/group.md` |
 | **Analytics** | Event ingestion, telemetry pipeline | `references/modules/analytics.md` |
 | **Social** | Friends, blocking, notifications (internal grouping; public docs surfaces 'Friends' under Online, 'Multiplayer Notifications' separately) | `references/modules/social.md` |
+| **AGS Crash Reporter** | Game client crash reports, crash groups and logs, read with the AGS CLI or the AGS API MCP | `capabilities/crash-reporting/router.md` |
 
 ## Marketing names ↔ service names
 
@@ -61,7 +62,7 @@ The customer-facing AGS docs use marketing names (Foundations / Online / Multipl
 
 ## Modules that aren't AGS
 
-- **ADT** (build distribution / crash reporting / playtest) — separate AccelByte product. See `references/ecosystem/adt.md` and `/adt`.
+- **ADT** (build distribution / crash video replay / playtest): separate AccelByte product. See `references/ecosystem/adt.md` and `/adt`. The AGS Crash Reporter above is not part of it.
 
 ## Deployment-restricted modules
 

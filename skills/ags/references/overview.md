@@ -15,7 +15,7 @@ see-also:
 
 AccelByte Gaming Services (AGS) is a managed, cloud-hosted game backend platform. Studios integrate AGS instead of building and operating their own backend services for identity, social, multiplayer, economy, and analytics. AGS runs as a multi-tenant SaaS by default, with private-cloud and bring-your-own-cloud options for enterprise customers with data-residency or dedicated-infrastructure requirements.
 
-The platform is **modular** — studios adopt the modules they need and pay for actual usage, metered as Peak Concurrent Users (PCCU) per day. AGS is the core platform; **Extend** adds custom backend logic on top of it; **AMS** (AccelByte Multiplayer Servers) hosts dedicated game servers and integrates natively with AGS matchmaking and sessions; **ADT** (AccelByte Development Toolkit) handles build distribution, crash reporting, and playtesting; **Access** provides standalone cross-platform identity for studios that aren't ready for full AGS.
+The platform is **modular**: studios adopt the modules they need and pay for actual usage, metered as Peak Concurrent Users (PCCU) per day. AGS is the core platform; **Extend** adds custom backend logic on top of it; **AMS** (AccelByte Multiplayer Servers) hosts dedicated game servers and integrates natively with AGS matchmaking and sessions; **ADT** (AccelByte Development Toolkit) handles build distribution, crash video replay, and playtesting (AGS has its own crash reporter); **Access** provides standalone cross-platform identity for studios that aren't ready for full AGS.
 
 ---
 
@@ -85,7 +85,7 @@ The AccelByte product picture is simpler than the marketing pages make it look. 
    - **Matchmaking** — rule-based matchmaking. Deep work routes through `/ags matchmaking`.
    - **AMS** (AccelByte Multiplayer Servers) — dedicated game-server hosting integrated with Matchmaking and Sessions. Deep work routes through `/ags ams`.
    - **Extend** — extensibility layer (Override / Event Handler / Service Extension / App UI). Deep enough to live in `/ags-extend`.
-2. **ADT** (AccelByte Development Toolkit) — build distribution + crash reporting + playtest tooling. Originally BlackBox; rebranded under AccelByte. Standalone product with its own skill `/adt`.
+2. **ADT** (AccelByte Development Toolkit): build distribution + crash video replay + playtest tooling. Originally BlackBox; rebranded under AccelByte. Standalone product with its own skill `/adt`. Crash reporting inside AGS is the AGS Crash Reporter (`capabilities/crash-reporting/router.md`), part of product 1.
 
 **Access** is not a separate product — it's the AGS IAM slice sold on its own for studios that only need cross-platform identity. Adopting full AGS later is enabling more modules, not migrating.
 
@@ -106,7 +106,7 @@ The AccelByte product picture is simpler than the marketing pages make it look. 
    └─────────────────────────────────────────────────────────────────────────┘
 
    ┌─── ADT (standalone, /adt) ───────────────────────────────────────────────┐
-   │   Build distribution   Crash reporting   Playtest tooling                │
+   │   Build distribution   Crash replay      Playtest tooling                │
    └──────────────────────────────────────────────────────────────────────────┘
 ```
 

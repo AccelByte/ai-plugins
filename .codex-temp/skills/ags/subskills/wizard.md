@@ -49,7 +49,8 @@ This subskill is mostly read-only, but it may write the final approved plan docu
   - Matchmaking player-count relaxation, such as "4 players, then loosen to 1" -> `/ags matchmaking ruleset`; this is `alliance_flexing_rule`, not a session-template-only or pool-only setting.
   - Dedicated server fleet work (AMS / Multiplayer Servers / Dedicated Server Hub) -> `/ags ams`.
   - Custom backend behavior or service override -> `/ags-extend`.
-  - Build distribution/crash/playtest -> `/adt`.
+  - Build distribution/crash video replay/playtest -> `/adt`.
+  - Crash reporting for the game client (AGS Crash Reporter) -> `capabilities/crash-reporting/router.md`.
 
 </grounding_rules>
 
